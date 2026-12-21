@@ -26,16 +26,16 @@ const rows=[
 ['12:00','Lunch at Aurora','Italian lunch in Sausalito. Try the spinach and ricotta ravioli or the Ortolana pizza.','Menu & dietary notes','Halal meat is unconfirmed. For vegan arrabbiata, ask whether the spaghetti is egg-free and the sauce contains any dairy.',null,'Menu','https://aurorasausalito.com/'],
 ['13:00','Battery Spencer','Drive 20–30 min. Take photos above the north end of the Golden Gate Bridge around 1:25 pm.','Viewpoint & parking','Go via Baker–Barry Tunnel and McCullough Road. Take Conzelman downhill. Allow 15–20 min for the walk and photos. Skip the stop if the pullouts are full.','Battery Spencer Marin Headlands','Park guide','https://www.nps.gov/goga/planyourvisit/marin-headlands-scenic-vistas.htm'],
 ['13:45','Cross the Golden Gate Bridge','Head to Fisherman’s Wharf. Allow about 30 min and check traffic before leaving. The bridge toll applies southbound.','Hotel directions','2500 Mason Street, San Francisco, CA 94133.','2500 Mason Street San Francisco CA 94133','Hotel','https://www.riu.com/en/hotel/united-states/san-francisco/hotel-riu-plaza-fishermans-wharf'],
-['14:15','RIU Plaza Fisherman’s Wharf','Take 10 min to pick up belongings and freshen up. Aim to leave by 2:25 pm.'],
-['14:25','Drive to Stanford','Budget about an hour to Cantor. Check the live ETA and shorten the campus walk if traffic is heavy.','Parking at Stanford','Use visitor spaces near Cantor on Lomita Drive. Follow the ParkMobile signs. Keep the car here for the campus walk.','Cantor Arts Center Stanford CA','Parking info','https://transportation.stanford.edu/parking-stanford/purchase-parking/visitor-parking'],
-['15:25','Cantor Arts Center','Allow about 35 min for the galleries and Rodin Sculpture Garden.','Museum details','Free entry, no reservation. Look for The Gates of Hell outside. Open until 6 pm.',null,'Museum','https://museum.stanford.edu/visit'],
-['16:00','Stanford campus walk','Walk toward the Oval and return to the car by 4:30. Skip the walk if the museum visit runs late.','Walking loop','Turn back by 4:15. The full loop to Main Quad and Memorial Church takes about 50 min and only fits if you start early.',null,'Walking map','https://www.google.com/maps/dir/?api=1&origin=Cantor+Arts+Center+Stanford&destination=Cantor+Arts+Center+Stanford&waypoints=Stanford+Oval%7CStanford+Memorial+Church&travelmode=walking'],
+['14:15','RIU Plaza Fisherman’s Wharf','Pick up belongings and freshen up. Meet back at the car by 3 pm.'],
+['15:00','Leave the hotel for Stanford','Budget about an hour to Cantor. Check the live ETA and shorten the campus walk if traffic is heavy.','Parking at Stanford','Use visitor spaces near Cantor on Lomita Drive. Follow the ParkMobile signs. Keep the car here for the campus walk.','Cantor Arts Center Stanford CA','Parking info','https://transportation.stanford.edu/parking-stanford/purchase-parking/visitor-parking'],
+['16:00','Cantor Arts Center','Allow about 35 min for the galleries and Rodin Sculpture Garden.','Museum details','Free entry, no reservation. Look for The Gates of Hell outside. Open until 6 pm.',null,'Museum','https://museum.stanford.edu/visit'],
+['16:35','Stanford campus walk','Walk toward the Oval and return to the car by 5:05. Skip the walk if the museum visit runs late.','Walking loop','Turn back by 4:50. The full loop to Main Quad and Memorial Church takes about 50 min and only fits if you start early.',null,'Walking map','https://www.google.com/maps/dir/?api=1&origin=Cantor+Arts+Center+Stanford&destination=Cantor+Arts+Center+Stanford&waypoints=Stanford+Oval%7CStanford+Memorial+Church&travelmode=walking'],
 ['Evening','Redwood City'],
-['16:30','Head to Redwood City','Drive 20–35 min. Visit the house around 5 pm, then leave for downtown at 5:25.'],
-['17:45','Dinner at Zareen’s','Halal grilled meats, vegan Madras curry and tarka daal. Allow an hour.','Dinner & parking','Park in Jefferson Garage under the cinema for dinner and the office. Walk to 2039 Broadway and order at the counter.','Jefferson Garage Redwood City CA','Menu','https://www.zareensrestaurant.com/menu'],
-['18:45','Office visit','Walk over after dinner. Allow 20–30 min to look around before returning to the garage.'],
-['19:30','Drop-off','One last stop before heading back to San Francisco.'],
-['19:50','Back to the hotel','Allow 45–75 min. Aim to be back by 9:05 pm.']];
+['17:05','Head to Redwood City','Drive 20–35 min. Visit the house around 5:35 pm, then leave for downtown at 6 pm.'],
+['18:20','Dinner at Zareen’s','Halal grilled meats, vegan Madras curry and tarka daal. Allow an hour.','Dinner & parking','Park in Jefferson Garage under the cinema for dinner and the office. Walk to 2039 Broadway and order at the counter.','Jefferson Garage Redwood City CA','Menu','https://www.zareensrestaurant.com/menu'],
+['19:20','Office visit','Walk over after dinner. Allow 20–30 min to look around before returning to the garage.'],
+['20:05','Drop-off','One last stop before heading back to San Francisco.'],
+['20:25','Back to the hotel','Allow 45–75 min. Aim to be back by 9:40 pm.']];
 let section;const items=[],nav=[...document.querySelectorAll('nav a')],jump=document.querySelector('button');
 for(const [start,title,note,label,info,place,link,url] of rows){
  if(!note){section=document.createElement('section');section.id=start.toLowerCase();section.innerHTML='<h2>'+start+' &nbsp; / &nbsp; '+title+'</h2>';document.querySelector('#plan').append(section);continue}
@@ -43,8 +43,8 @@ for(const [start,title,note,label,info,place,link,url] of rows){
  el.innerHTML='<time>'+(h%12||12)+':'+start.slice(-2)+(h<12?' am':' pm')+'<em></em></time><div><h3>'+title+'</h3><p>'+note+'</p>'+(label?'<details><summary>'+label+'</summary><p>'+info+'</p>'+(place?'<a href="'+map+'">Maps ↗</a>':'')+'<a href="'+url+'">'+link+' ↗</a></details>':'')+'</div>';
  section.append(el);items.push({el,t:60*h+m})}
 function tick(){const min=(Date.now()-Date.parse('2026-12-21T00:00:00-08:00'))/60000;
-const cur=min>=0&&min<1265?items.findLastIndex(i=>i.t<=min):-1;
-items.forEach(({el},i)=>{el.classList.toggle('now',cur===i);el.querySelector('em').textContent=cur===i?'NOW':min>=0&&min<1265&&i===cur+1?'NEXT':''});jump.hidden=cur<0;jump.onclick=()=>items[cur]?.el.scrollIntoView()}
+const cur=min>=0&&min<1300?items.findLastIndex(i=>i.t<=min):-1;
+items.forEach(({el},i)=>{el.classList.toggle('now',cur===i);el.querySelector('em').textContent=cur===i?'NOW':min>=0&&min<1300&&i===cur+1?'NEXT':''});jump.hidden=cur<0;jump.onclick=()=>items[cur]?.el.scrollIntoView()}
 function highlight(){let active=0;nav.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<90)active=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-1)active=2;nav.forEach((a,i)=>a.classList.toggle('on',i===active))}
 tick();setInterval(tick,15000);highlight();addEventListener('scroll',highlight,{passive:true})
 </script></html>
